@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks & Deadlines | StudySpace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">Study<span>Space.</span></div>
+
+    <nav>
+      <p class="nav-label">Workspace</p>
+      <a href="dashboard.html">▦ Dashboard</a>
+      <a href="planner.html">▤ Study Planner</a>
+      <a href="tasks.html" class="active">✓ Tasks & Deadlines</a>
+      <a href="goals.html">◎ Personal Goals</a>
+
+      <p class="nav-label">My Progress</p>
+      <a href="progress.html">↗ Progress Tracker</a>
+
+      <p class="nav-label">More</p>
+      <a href="assistant.html">✧ AI Study Assistant</a>
+      <a href="reminders.html">♧ Motivation & Reflection</a>
+      <a href="settings.html">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button id="logoutButton">↪ Log Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <h1 class="page-title">Tasks & Deadlines</h1>
+        <p class="page-subtitle">Stay organised. Finish one thing at a time.</p>
+      </div>
+      <strong>StudySpace 🌱</strong>
+    </header>
+
+    <!-- TASK STATISTICS -->
+
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <p>Total Tasks</p>
+        <h3 id="totalTasks">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Completed</p>
+        <h3 id="completedTasks">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Pending</p>
+        <h3 id="pendingTasks">0</h3>
+      </div>
+
+    </section>
+
+    <!-- ADD TASK -->
+
+    <section class="card">
+      <h2>Add a New Task</h2>
+      <p>Write down something you need to accomplish.</p>
+
+      <form id="taskForm" style="margin-top:20px;">
+
+        <div class="form-group">
+          <label for="taskInput">Task Description</label>
+
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="e.g. Complete Mathematics assignment"
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          + Add Task
+        </button>
+
+      </form>
+    </section>
+
+    <!-- TASK LIST -->
+
+    <section class="card" style="margin-top:25px;">
+
+      <h2>My Tasks</h2>
+      <p>Manage your pending and completed activities.</p>
+
+      <ul id="taskList" class="item-list" style="list-style:none;">
+        <li class="list-item">Loading tasks...</li>
+      </ul>
+
+    </section>
+
+  </main>
+</div>
+
+<script type="module" src="src/auth.js"></script>
+<script type="module" src="src/tasks.js"></script>
+
+<script>
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("open");
+  });
+</script>
+
+</body>
+</html>
