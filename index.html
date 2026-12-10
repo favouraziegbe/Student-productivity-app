@@ -1,142 +1,327 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F7F3EE">
-  <meta name="description" content="A supportive workspace for planning, learning and student productivity.">
-  <title>Student Productivity | Your Learning Space</title>
+  <meta name="description" content="StudySpace helps students plan, focus and celebrate their progress.">
+  <title>StudySpace | Your Learning Space</title>
   <link rel="stylesheet" href="style.css">
-</head><body>  <header class="navbar">
-    <a href="#" class="logo">Study<span>Space.</span></a><nav class="nav-links" id="navLinks">
-  <a href="#dashboard">Dashboard</a>
-  <a href="#planner">Study Planner</a>
-  <a href="#tasks">My Tasks</a>
-  <a href="#assistant">AI Assistant</a>
-</nav>
+</head>
 
-<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-  ☰
-</button>
+<body>
 
-  </header>  <main class="container"><section class="hero" id="dashboard">
-  <div>
-    <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
-    <h1>Small steps.<br><span>Meaningful progress.</span></h1>
-    <p class="hero-text">
-      Welcome to your learning space. Organise your day,
-      manage your responsibilities and make progress at your own pace.
+<header class="navbar">
+  <a href="#dashboard" class="logo">StudySpace<span>.</span></a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+    ☰
+  </button>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#progress">My Progress</a>
+    <a href="#planner">Study Planner</a>
+    <a href="#tasks">My Tasks</a>
+    <a href="#assistant">AI Assistant</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero" id="dashboard">
+    <div>
+      <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+      <h1>Small steps.<br>Meaningful progress.</h1>
+      <p>Build better habits, stay organised and celebrate how far you've come.</p>
+    </div>
+
+    <div class="date-card">
+      <span>TODAY</span>
+      <strong id="currentDate">Loading date...</strong>
+    </div>
+  </section>
+
+
+  <!-- PROGRESS BOTTLE -->
+  <section class="progress-section" id="progress">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">YOUR GROWTH, VISUALISED</p>
+        <h2>The Progress Bottle 💧</h2>
+        <p>Every small effort adds to your growth.</p>
+      </div>
+    </div>
+
+    <div class="progress-layout">
+
+      <div class="bottle-area">
+
+        <div class="bottle" id="bottle">
+          <div class="bottle-cap"></div>
+          <div class="bottle-neck"></div>
+
+          <div class="bottle-body">
+            <div class="water-fill" id="waterFill">
+              <div class="water-wave"></div>
+              <div class="water-wave wave-two"></div>
+            </div>
+
+            <div class="bottle-shine"></div>
+            <div class="bottle-mark">STUDYSPACE</div>
+          </div>
+        </div>
+
+        <div class="bottle-percentage" id="progressPercentage">0%</div>
+        <p class="bottle-caption" id="progressMessage">
+          Your journey starts here.
+        </p>
+
+      </div>
+
+      <div class="progress-details">
+
+        <div class="progress-score">
+          <span>OVERALL PROGRESS</span>
+          <strong id="progressScore">0%</strong>
+          <p>Your effort, one step at a time.</p>
+        </div>
+
+        <div class="contribution">
+          <div class="contribution-heading">
+            <span>Tasks completed</span>
+            <strong id="taskContribution">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="taskBar" class="progress-bar"></div>
+          </div>
+          <small>40% of your overall score</small>
+        </div>
+
+        <div class="contribution">
+          <div class="contribution-heading">
+            <span>Study sessions completed</span>
+            <strong id="studyContribution">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="studyBar" class="progress-bar"></div>
+          </div>
+          <small>40% of your overall score</small>
+        </div>
+
+        <div class="contribution">
+          <div class="contribution-heading">
+            <span>Personal goals achieved</span>
+            <strong id="goalContribution">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="goalBar" class="progress-bar"></div>
+          </div>
+          <small>20% of your overall score</small>
+        </div>
+
+        <div class="motion-controls">
+          <h3>Make the water move 🌊</h3>
+          <p>Tilt your phone to move the water inside your bottle.</p>
+
+          <button type="button" id="motionButton" class="primary-button">
+            Enable phone motion
+          </button>
+
+          <p id="motionStatus" class="motion-status" aria-live="polite">
+            You can also move the slider to experiment.
+          </p>
+
+          <label for="tiltControl">Try tilting the water</label>
+          <input type="range" id="tiltControl" min="-25" max="25" value="0">
+        </div>
+
+      </div>
+    </div>
+
+    <p class="progress-note">
+      Your progress is calculated from completed tasks (40%),
+      completed study sessions (40%) and achieved personal goals (20%).
     </p>
-  </div>
-  <div class="hero-note">
-    <p>A gentle reminder</p>
-    <h3>You don't have to do everything today. Just start somewhere.</h3>
-  </div>
-</section>
 
-<section class="section-heading">
-  <div>
-    <p class="eyebrow">YOUR OVERVIEW</p>
-    <h2>Today's Dashboard</h2>
-  </div>
-  <p id="currentDate"></p>
-</section>
+  </section>
 
-<section class="stats-grid">
-  <article class="stat-card">
-    <p>Total Tasks</p>
-    <h2 id="totalTasks">0</h2>
-  </article>
 
-  <article class="stat-card">
-    <p>Completed</p>
-    <h2 id="completedTasks">0</h2>
-  </article>
+  <!-- DASHBOARD STATS -->
+  <section class="stats-grid">
 
-  <article class="stat-card">
-    <p>Pending</p>
-    <h2 id="pendingTasks">0</h2>
-  </article>
-</section>
+    <article class="stat-card">
+      <span>Total tasks</span>
+      <strong id="totalTasks">0</strong>
+    </article>
 
-<section class="content-grid">
+    <article class="stat-card">
+      <span>Completed tasks</span>
+      <strong id="completedTasks">0</strong>
+    </article>
 
-  <article class="panel" id="tasks">
-    <p class="eyebrow">STAY ON TRACK</p>
-    <h2>My Tasks</h2>
-    <p class="muted">Keep your academic responsibilities organised.</p>
+    <article class="stat-card">
+      <span>Pending tasks</span>
+      <strong id="pendingTasks">0</strong>
+    </article>
 
-    <form id="taskForm">
+  </section>
+
+
+  <!-- TASK MANAGER -->
+  <section class="content-card" id="tasks">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">STAY ORGANISED</p>
+        <h2>My Tasks</h2>
+      </div>
+    </div>
+
+    <form id="taskForm" class="input-form">
       <input
         type="text"
         id="taskInput"
-        placeholder="What do you need to do?"
+        placeholder="What do you need to accomplish?"
         required
       >
-      <button type="submit" class="primary-btn">Add Task</button>
+      <button type="submit" class="primary-button">Add task</button>
     </form>
 
-    <ul id="taskList" class="task-list"></ul>
-  </article>
+    <ul id="taskList" class="item-list"></ul>
 
-  <article class="panel" id="planner">
-    <p class="eyebrow">MAKE TIME TO LEARN</p>
-    <h2>Study Planner</h2>
-    <p class="muted">Create a simple study session.</p>
+  </section>
 
-    <form id="studyForm">
-      <input type="text" id="subjectInput" placeholder="Subject" required>
+
+  <!-- PERSONAL GOALS -->
+  <section class="content-card" id="goals">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">DREAM IT. WORK TOWARDS IT.</p>
+        <h2>My Personal Goals 🎯</h2>
+        <p>Big achievements begin with small commitments.</p>
+      </div>
+    </div>
+
+    <form id="goalForm" class="input-form">
+      <input
+        type="text"
+        id="personalGoalInput"
+        placeholder="Add a personal goal..."
+        required
+      >
+      <button type="submit" class="primary-button">Add goal</button>
+    </form>
+
+    <ul id="goalList" class="item-list"></ul>
+
+  </section>
+
+
+  <!-- STUDY PLANNER -->
+  <section class="content-card" id="planner">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">PLAN YOUR LEARNING</p>
+        <h2>Study Planner 📚</h2>
+      </div>
+    </div>
+
+    <form id="studyForm" class="planner-form">
+
+      <input
+        type="text"
+        id="subjectInput"
+        placeholder="Subject or topic"
+        required
+      >
+
+      <label for="studyDate">Study date</label>
       <input type="date" id="studyDate" required>
+
+      <label for="studyTime">Study time</label>
       <input type="time" id="studyTime" required>
-      <button type="submit" class="primary-btn">Add Session</button>
+
+      <button type="submit" class="primary-button">Add session</button>
+
     </form>
 
-    <ul id="studyList" class="task-list"></ul>
-  </article>
+    <ul id="studyList" class="item-list"></ul>
 
-</section>
+  </section>
 
-<section class="panel assistant-panel" id="assistant">
-  <p class="eyebrow">LEARNING SUPPORT</p>
-  <h2>Your Study Assistant</h2>
-  <p class="muted">
-    Need help breaking down a study goal? Tell us what you're working on.
-  </p>
 
-  <form id="assistantForm">
-    <input
-      type="text"
-      id="goalInput"
-      placeholder="E.g. I want to prepare for my mathematics exam"
-      required
-    >
-    <button type="submit" class="primary-btn">Get Study Tips</button>
-  </form>
+  <!-- AI ASSISTANT -->
+  <section class="content-card assistant-card" id="assistant">
 
-  <div id="assistantResponse" class="response-box" aria-live="polite"></div>
-</section>
+    <p class="eyebrow">YOUR STUDY COMPANION</p>
+    <h2>AI Study Assistant 🤖</h2>
 
-<section class="reminder-section">
-  <p class="eyebrow">A LITTLE REMINDER</p>
-  <h2 id="quoteText">Progress is built through small, consistent actions.</h2>
-  <button id="newQuote" class="secondary-btn">Another Reminder</button>
-</section>
+    <p>Tell me what you want to achieve, and I'll help you break it down.</p>
 
-<section class="panel faith-panel">
-  <p class="eyebrow">OPTIONAL FEATURE</p>
-  <h2>Faith & Reflection</h2>
-  <p class="muted">A quiet space for students who choose faith-based encouragement.</p>
-  <label class="faith-toggle">
-    <input type="checkbox" id="faithToggle">
-    Enable Faith & Reflection
-  </label>
-  <div id="faithContent" hidden>
-    <h3>Be strong and courageous.</h3>
-    <p>Joshua 1:9</p>
-    <p>Take each day one step at a time. You are not alone.</p>
-  </div>
-</section>
+    <form id="assistantForm" class="input-form">
+      <input
+        type="text"
+        id="goalInput"
+        placeholder="What are you trying to learn?"
+        required
+      >
+      <button type="submit" class="primary-button">Get guidance</button>
+    </form>
 
-  </main>  <footer>
-    <p>Made for meaningful progress. © 2026 StudySpace.</p>
-  </footer>  <script type="module" src="src/main.js"></script></body>
-</html>
+    <div id="assistantResponse" class="assistant-response" aria-live="polite">
+      Your study guidance will appear here.
+    </div>
+
+  </section>
+
+
+  <!-- MOTIVATION -->
+  <section class="quote-section">
+
+    <p class="eyebrow">A LITTLE REMINDER</p>
+
+    <h2 id="quoteText">
+      Small steps every day lead to big results.
+    </h2>
+
+    <button type="button" id="newQuote" class="secondary-button">
+      Inspire me again
+    </button>
+
+  </section>
+
+
+  <!-- FAITH AND REFLECTION -->
+  <section class="faith-section">
+
+    <h2>A Little Faith & Reflection 🤍</h2>
+
+    <button type="button" id="faithToggle" class="secondary-button">
+      Show / Hide reflection
+    </button>
+
+    <div id="faithContent" class="faith-content" hidden>
+      <p>
+        Take a moment to breathe, reflect and be grateful for how far
+        you have come. You do not have to figure everything out today.
+      </p>
+      <p><strong>One step at a time is still progress.</strong></p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>Made for meaningful progress. © 2026 StudySpace.</p>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+
+</body>
+  </html>
