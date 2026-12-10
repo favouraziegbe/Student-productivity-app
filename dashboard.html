@@ -11,25 +11,20 @@
 
 <div class="app-layout">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
-
     <div class="logo">Study<span>Space.</span></div>
 
     <nav>
       <p class="nav-label">Workspace</p>
-
       <a href="dashboard.html" class="active">▦ Dashboard</a>
       <a href="planner.html">▤ Study Planner</a>
       <a href="tasks.html">✓ Tasks & Deadlines</a>
       <a href="goals.html">◎ Personal Goals</a>
 
       <p class="nav-label">My Progress</p>
-
       <a href="progress.html">↗ Progress Tracker</a>
 
       <p class="nav-label">More</p>
-
       <a href="assistant.html">✧ AI Study Assistant</a>
       <a href="reminders.html">♧ Motivation & Reflection</a>
       <a href="settings.html">⚙ Settings</a>
@@ -38,10 +33,8 @@
     <div class="sidebar-bottom">
       <button id="logoutButton">↪ Log Out</button>
     </div>
-
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main class="main-content">
 
     <header class="topbar">
@@ -50,13 +43,9 @@
         <h1 class="page-title">Dashboard</h1>
         <p class="page-subtitle">A little progress every day adds up.</p>
       </div>
-
-      <div>
-        <strong>StudySpace 🌱</strong>
-      </div>
+      <strong>StudySpace 🌱</strong>
     </header>
 
-    <!-- WELCOME -->
     <section class="card" style="background:#EAF5EF;">
       <p style="color:#168B8B;font-weight:bold;">YOUR STUDY SPACE</p>
 
@@ -71,99 +60,37 @@
       </a>
     </section>
 
-    <!-- OVERVIEW -->
+    <!-- LIVE STATISTICS -->
     <section class="stats-grid">
 
       <div class="stat-card">
-        <p>Today's Tasks</p>
-        <h3>0</h3>
-        <small>Tasks to complete</small>
+        <p>Total Tasks</p>
+        <h3 id="dashboardTasks">0</h3>
+        <small>Tasks you've created</small>
       </div>
 
       <div class="stat-card">
-        <p>Study Hours</p>
-        <h3>0 hrs</h3>
-        <small>Your daily study time</small>
+        <p>Completed Tasks</p>
+        <h3 id="dashboardCompleted">0</h3>
+        <small>Tasks you've completed</small>
       </div>
 
       <div class="stat-card">
-        <p>Goals</p>
-        <h3>0</h3>
-        <small>Goals in progress</small>
+        <p>Study Sessions</p>
+        <h3 id="dashboardSessions">0</h3>
+        <small>Sessions completed</small>
+      </div>
+
+      <div class="stat-card">
+        <p>Personal Goals</p>
+        <h3 id="dashboardGoals">0</h3>
+        <small>Goals you've achieved</small>
       </div>
 
     </section>
 
-    <!-- DASHBOARD CONTENT -->
     <section class="card-grid">
 
       <div class="card">
         <h3>📚 Today's Priorities</h3>
-        <p>Keep your attention on what matters today.</p>
-
-        <div style="margin-top:20px;">
-          <a href="tasks.html" class="btn btn-secondary">
-            View My Tasks
-          </a>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>🎯 Personal Goals</h3>
-        <p>Big achievements begin with small, consistent actions.</p>
-
-        <div style="margin-top:20px;">
-          <a href="goals.html" class="btn btn-secondary">
-            View My Goals
-          </a>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>📈 Your Progress</h3>
-        <p>Celebrate the effort you put into becoming better.</p>
-
-        <div style="margin-top:20px;">
-          <a href="progress.html" class="btn btn-secondary">
-            Track Progress
-          </a>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>✧ AI Study Assistant</h3>
-        <p>Need help understanding a topic or organising your studies?</p>
-
-        <div style="margin-top:20px;">
-          <a href="assistant.html" class="btn btn-secondary">
-            Meet Your Assistant
-          </a>
-        </div>
-      </div>
-
-    </section>
-
-  </main>
-</div>
-
-<!-- REMINDER POPUP -->
-<div class="reminder-popup" id="reminderPopup">
-  <h3 id="reminderType">A LITTLE REMINDER 🌱</h3>
-  <p id="reminderMessage"></p>
-  <button id="closeReminder">Dismiss</button>
-</div>
-
-<script type="module" src="src/auth.js"></script>
-<script type="module" src="src/reminders.js"></script>
-
-<script>
-  const menuToggle = document.getElementById("menuToggle");
-  const sidebar = document.getElementById("sidebar");
-
-  menuToggle.addEventListener("click", () => {
-    sidebar.classList.toggle("open");
-  });
-</script>
-
-</body>
-</html>
+        <p>Keep
