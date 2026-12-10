@@ -1,0 +1,567 @@
+/* =================================
+STUDYSPACE — DESIGN SYSTEM
+================================= */
+
+:root {
+--ivory: #F7F3EE;
+--charcoal: #2F2925;
+--burgundy: #800020;
+--burgundy-light: #A33B55;
+--beige: #EAE1D8;
+--white: #FFFFFF;
+--muted: #81766F;
+--border: #E6DDD5;
+--success: #477A5B;
+--shadow: 0 8px 25px rgba(47, 41, 37, 0.06);
+}
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: Arial, Helvetica, sans-serif;
+background: var(--ivory);
+color: var(--charcoal);
+line-height: 1.6;
+overflow-x: hidden;
+}
+
+button,
+input {
+font: inherit;
+}
+
+button {
+cursor: pointer;
+}
+
+a {
+text-decoration: none;
+color: inherit;
+}
+
+.container {
+width: min(92%, 1200px);
+margin: auto;
+}
+
+/* =================================
+NAVIGATION
+================================= */
+
+.navbar {
+width: 100%;
+min-height: 75px;
+padding: 15px 4%;
+background: var(--white);
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky;
+top: 0;
+z-index: 1000;
+box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.logo {
+font-size: 25px;
+font-weight: 800;
+letter-spacing: -1px;
+}
+
+.logo span {
+color: var(--burgundy);
+}
+
+.nav-links {
+display: flex;
+align-items: center;
+gap: 30px;
+}
+
+.nav-links a {
+font-size: 14px;
+font-weight: 600;
+transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+color: var(--burgundy);
+}
+
+.menu-toggle {
+display: none;
+border: none;
+background: none;
+font-size: 27px;
+color: var(--charcoal);
+}
+
+/* =================================
+HERO SECTION
+================================= */
+
+.hero {
+margin: 45px 0;
+padding: 55px;
+background: var(--charcoal);
+color: var(--white);
+border-radius: 22px;
+display: grid;
+grid-template-columns: 1.5fr 1fr;
+align-items: center;
+gap: 35px;
+}
+
+.eyebrow {
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 2px;
+color: var(--burgundy);
+margin-bottom: 12px;
+}
+
+.hero .eyebrow {
+color: #E5A7B6;
+}
+
+.hero h1 {
+font-size: clamp(32px, 5vw, 55px);
+line-height: 1.15;
+margin-bottom: 20px;
+letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+color: #D9A1AF;
+}
+
+.hero-text {
+max-width: 550px;
+color: #E3DDD8;
+font-size: 15px;
+}
+
+.hero-note {
+background: rgba(255,255,255,0.09);
+padding: 28px;
+border: 1px solid rgba(255,255,255,0.12);
+border-radius: 16px;
+}
+
+.hero-note p {
+color: #D9A1AF;
+font-size: 12px;
+margin-bottom: 12px;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.hero-note h3 {
+font-size: 20px;
+line-height: 1.5;
+}
+
+/* =================================
+SECTION HEADINGS
+================================= */
+
+.section-heading {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin: 45px 0 22px;
+}
+
+.section-heading h2,
+.panel h2 {
+font-size: 24px;
+margin-bottom: 5px;
+}
+
+#currentDate {
+font-size: 13px;
+color: var(--muted);
+}
+
+/* =================================
+STATISTICS CARDS
+================================= */
+
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+margin-bottom: 35px;
+}
+
+.stat-card {
+background: var(--white);
+padding: 25px;
+border-radius: 15px;
+box-shadow: var(--shadow);
+border: 1px solid var(--border);
+}
+
+.stat-card p {
+color: var(--muted);
+font-size: 13px;
+}
+
+.stat-card h2 {
+font-size: 35px;
+color: var(--burgundy);
+margin-top: 8px;
+}
+
+/* =================================
+CONTENT LAYOUT
+================================= */
+
+.content-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 25px;
+margin-bottom: 30px;
+}
+
+.panel {
+background: var(--white);
+border-radius: 17px;
+padding: 30px;
+border: 1px solid var(--border);
+box-shadow: var(--shadow);
+}
+
+.muted {
+color: var(--muted);
+font-size: 13px;
+margin-bottom: 20px;
+}
+
+/* =================================
+FORMS
+================================= */
+
+form {
+display: flex;
+flex-direction: column;
+gap: 12px;
+margin-top: 20px;
+}
+
+input {
+width: 100%;
+padding: 13px 15px;
+border: 1px solid var(--border);
+border-radius: 9px;
+background: #FCFAF8;
+color: var(--charcoal);
+outline: none;
+transition: border 0.3s;
+}
+
+input:focus {
+border-color: var(--burgundy);
+box-shadow: 0 0 0 3px rgba(128,0,32,0.08);
+}
+
+.primary-btn {
+padding: 13px 20px;
+background: var(--burgundy);
+color: var(--white);
+border: none;
+border-radius: 9px;
+font-weight: 600;
+transition: background 0.3s;
+}
+
+.primary-btn:hover {
+background: var(--burgundy-light);
+}
+
+/* =================================
+TASK AND STUDY LISTS
+================================= */
+
+.task-list {
+list-style: none;
+margin-top: 22px;
+}
+
+.task-list li {
+padding: 13px 0;
+border-bottom: 1px solid var(--border);
+font-size: 14px;
+overflow-wrap: anywhere;
+}
+
+.task-list li:last-child {
+border-bottom: none;
+}
+
+.task-item {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+}
+
+.task-item.completed {
+text-decoration: line-through;
+color: var(--muted);
+}
+
+.task-actions {
+display: flex;
+gap: 8px;
+flex-shrink: 0;
+}
+
+.task-actions button {
+padding: 6px 9px;
+border: none;
+border-radius: 6px;
+background: var(--beige);
+color: var(--charcoal);
+font-size: 12px;
+}
+
+/* =================================
+AI ASSISTANT
+================================= */
+
+.assistant-panel {
+margin: 30px 0;
+}
+
+.assistant-panel form {
+max-width: 750px;
+}
+
+.response-box {
+margin-top: 20px;
+padding: 18px;
+background: var(--ivory);
+border-left: 4px solid var(--burgundy);
+border-radius: 8px;
+font-size: 14px;
+white-space: pre-line;
+}
+
+/* =================================
+A LITTLE REMINDER
+================================= */
+
+.reminder-section {
+margin: 35px 0;
+padding: 40px;
+background: var(--beige);
+border-radius: 17px;
+text-align: center;
+}
+
+.reminder-section h2 {
+font-size: clamp(19px, 3vw, 27px);
+max-width: 650px;
+margin: 15px auto 25px;
+line-height: 1.5;
+}
+
+.secondary-btn {
+padding: 11px 20px;
+border: 1px solid var(--burgundy);
+background: transparent;
+color: var(--burgundy);
+border-radius: 8px;
+font-weight: 600;
+}
+
+.secondary-btn:hover {
+background: var(--burgundy);
+color: var(--white);
+}
+
+/* =================================
+FAITH AND REFLECTION
+================================= */
+
+.faith-panel {
+margin: 35px 0;
+border-top: 4px solid var(--burgundy);
+}
+
+.faith-toggle {
+display: flex;
+align-items: center;
+gap: 10px;
+font-size: 13px;
+cursor: pointer;
+}
+
+.faith-toggle input {
+width: auto;
+accent-color: var(--burgundy);
+}
+
+#faithContent {
+margin-top: 20px;
+padding: 20px;
+background: var(--ivory);
+border-radius: 10px;
+}
+
+#faithContent h3 {
+color: var(--burgundy);
+margin-bottom: 8px;
+}
+
+/* =================================
+FOOTER
+================================= */
+
+footer {
+margin-top: 60px;
+padding: 25px 15px;
+text-align: center;
+background: var(--charcoal);
+color: #E3DDD8;
+font-size: 12px;
+}
+
+/* =================================
+TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 900px) {
+
+.hero {
+padding: 38px;
+grid-template-columns: 1fr;
+}
+
+.content-grid {
+grid-template-columns: 1fr;
+}
+
+.nav-links {
+gap: 15px;
+}
+
+}
+
+/* =================================
+MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 650px) {
+
+.navbar {
+padding: 15px 5%;
+min-height: 65px;
+}
+
+.logo {
+font-size: 22px;
+}
+
+.menu-toggle {
+display: block;
+}
+
+.nav-links {
+display: none;
+position: absolute;
+top: 65px;
+left: 0;
+width: 100%;
+background: var(--white);
+padding: 20px 5%;
+flex-direction: column;
+align-items: flex-start;
+gap: 18px;
+box-shadow: var(--shadow);
+}
+
+.nav-links.active {
+display: flex;
+}
+
+.hero {
+margin: 25px 0;
+padding: 27px 22px;
+gap: 25px;
+border-radius: 15px;
+}
+
+.hero h1 {
+font-size: 34px;
+}
+
+.hero-note {
+padding: 20px;
+}
+
+.section-heading {
+align-items: flex-start;
+flex-direction: column;
+gap: 8px;
+margin-top: 35px;
+}
+
+.stats-grid {
+grid-template-columns: 1fr;
+gap: 12px;
+}
+
+.stat-card {
+padding: 18px;
+}
+
+.stat-card h2 {
+font-size: 28px;
+}
+
+.panel {
+padding: 22px 18px;
+}
+
+.reminder-section {
+padding: 28px 20px;
+}
+
+.task-item {
+align-items: flex-start;
+}
+
+}
+
+/* =================================
+SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 380px) {
+
+.hero h1 {
+font-size: 29px;
+}
+
+.panel {
+padding: 18px 14px;
+}
+
+.task-actions button {
+font-size: 11px;
+padding: 5px 7px;
+}
+
+  }
