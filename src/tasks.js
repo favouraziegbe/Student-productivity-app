@@ -83,3 +83,4 @@ taskForm.addEventListener("submit", event => {
   renderTasks();
   calculateProgress();
 });
+renderTasks();
