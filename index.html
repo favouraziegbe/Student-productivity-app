@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F3EE">
+  <meta name="description" content="A supportive workspace for planning, learning and student productivity.">
+  <title>Student Productivity | Your Learning Space</title>
+  <link rel="stylesheet" href="style.css">
+</head><body>  <header class="navbar">
+    <a href="#" class="logo">Study<span>Space.</span></a><nav class="nav-links" id="navLinks">
+  <a href="#dashboard">Dashboard</a>
+  <a href="#planner">Study Planner</a>
+  <a href="#tasks">My Tasks</a>
+  <a href="#assistant">AI Assistant</a>
+</nav>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+  ☰
+</button>
+
+  </header>  <main class="container"><section class="hero" id="dashboard">
+  <div>
+    <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+    <h1>Small steps.<br><span>Meaningful progress.</span></h1>
+    <p class="hero-text">
+      Welcome to your learning space. Organise your day,
+      manage your responsibilities and make progress at your own pace.
+    </p>
+  </div>
+  <div class="hero-note">
+    <p>A gentle reminder</p>
+    <h3>You don't have to do everything today. Just start somewhere.</h3>
+  </div>
+</section>
+
+<section class="section-heading">
+  <div>
+    <p class="eyebrow">YOUR OVERVIEW</p>
+    <h2>Today's Dashboard</h2>
+  </div>
+  <p id="currentDate"></p>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <p>Total Tasks</p>
+    <h2 id="totalTasks">0</h2>
+  </article>
+
+  <article class="stat-card">
+    <p>Completed</p>
+    <h2 id="completedTasks">0</h2>
+  </article>
+
+  <article class="stat-card">
+    <p>Pending</p>
+    <h2 id="pendingTasks">0</h2>
+  </article>
+</section>
+
+<section class="content-grid">
+
+  <article class="panel" id="tasks">
+    <p class="eyebrow">STAY ON TRACK</p>
+    <h2>My Tasks</h2>
+    <p class="muted">Keep your academic responsibilities organised.</p>
+
+    <form id="taskForm">
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="What do you need to do?"
+        required
+      >
+      <button type="submit" class="primary-btn">Add Task</button>
+    </form>
+
+    <ul id="taskList" class="task-list"></ul>
+  </article>
+
+  <article class="panel" id="planner">
+    <p class="eyebrow">MAKE TIME TO LEARN</p>
+    <h2>Study Planner</h2>
+    <p class="muted">Create a simple study session.</p>
+
+    <form id="studyForm">
+      <input type="text" id="subjectInput" placeholder="Subject" required>
+      <input type="date" id="studyDate" required>
+      <input type="time" id="studyTime" required>
+      <button type="submit" class="primary-btn">Add Session</button>
+    </form>
+
+    <ul id="studyList" class="task-list"></ul>
+  </article>
+
+</section>
+
+<section class="panel assistant-panel" id="assistant">
+  <p class="eyebrow">LEARNING SUPPORT</p>
+  <h2>Your Study Assistant</h2>
+  <p class="muted">
+    Need help breaking down a study goal? Tell us what you're working on.
+  </p>
+
+  <form id="assistantForm">
+    <input
+      type="text"
+      id="goalInput"
+      placeholder="E.g. I want to prepare for my mathematics exam"
+      required
+    >
+    <button type="submit" class="primary-btn">Get Study Tips</button>
+  </form>
+
+  <div id="assistantResponse" class="response-box" aria-live="polite"></div>
+</section>
+
+<section class="reminder-section">
+  <p class="eyebrow">A LITTLE REMINDER</p>
+  <h2 id="quoteText">Progress is built through small, consistent actions.</h2>
+  <button id="newQuote" class="secondary-btn">Another Reminder</button>
+</section>
+
+<section class="panel faith-panel">
+  <p class="eyebrow">OPTIONAL FEATURE</p>
+  <h2>Faith & Reflection</h2>
+  <p class="muted">A quiet space for students who choose faith-based encouragement.</p>
+  <label class="faith-toggle">
+    <input type="checkbox" id="faithToggle">
+    Enable Faith & Reflection
+  </label>
+  <div id="faithContent" hidden>
+    <h3>Be strong and courageous.</h3>
+    <p>Joshua 1:9</p>
+    <p>Take each day one step at a time. You are not alone.</p>
+  </div>
+</section>
+
+  </main>  <footer>
+    <p>Made for meaningful progress. © 2026 StudySpace.</p>
+  </footer>  <script type="module" src="src/main.js"></script></body>
+</html>
