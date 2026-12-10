@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Tracker | StudySpace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">Study<span>Space.</span></div>
+
+    <nav>
+      <p class="nav-label">Workspace</p>
+      <a href="dashboard.html">▦ Dashboard</a>
+      <a href="planner.html">▤ Study Planner</a>
+      <a href="tasks.html">✓ Tasks & Deadlines</a>
+      <a href="goals.html">◎ Personal Goals</a>
+
+      <p class="nav-label">My Progress</p>
+      <a href="progress.html" class="active">↗ Progress Tracker</a>
+
+      <p class="nav-label">More</p>
+      <a href="assistant.html">✧ AI Study Assistant</a>
+      <a href="reminders.html">♧ Motivation & Reflection</a>
+      <a href="settings.html">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button id="logoutButton">↪ Log Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <h1 class="page-title">Your Progress</h1>
+        <p class="page-subtitle">Every small step counts.</p>
+      </div>
+      <strong>StudySpace 🌱</strong>
+    </header>
+
+    <section class="card">
+      <h2>Your Growth Journey</h2>
+      <p>
+        Your progress is measured through completed tasks,
+        study sessions and personal goals.
+      </p>
+
+      <div style="text-align:center;margin:25px 0;">
+        <h1 id="progressPercentage"
+            style="font-size:45px;color:#168B8B;">0%</h1>
+        <p>Overall Progress</p>
+      </div>
+
+      <div class="progress-bottle">
+        <div class="bottle-neck"></div>
+        <div class="bottle-body">
+          <div id="waterFill" class="water-fill"></div>
+        </div>
+      </div>
+
+      <h3 id="progressMessage" style="text-align:center;margin-top:20px;">
+        Your journey starts here.
+      </h3>
+    </section>
+
+    <section class="card" style="margin-top:25px;">
+      <h2>Progress Breakdown</h2>
+
+      <div class="progress-row">
+        <div class="progress-heading">
+          <span>Tasks completed</span>
+          <strong id="taskContribution">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="taskBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <div class="progress-heading">
+          <span>Study sessions completed</span>
+          <strong id="studyContribution">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="studyBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <div
