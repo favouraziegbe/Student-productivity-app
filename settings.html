@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | StudySpace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">Study<span>Space.</span></div>
+    <nav>
+      <p class="nav-label">Workspace</p>
+      <a href="dashboard.html">▦ Dashboard</a>
+      <a href="planner.html">▤ Study Planner</a>
+      <a href="tasks.html">✓ Tasks & Deadlines</a>
+      <a href="goals.html">◎ Personal Goals</a>
+      <p class="nav-label">My Progress</p>
+      <a href="progress.html">↗ Progress Tracker</a>
+      <p class="nav-label">More</p>
+      <a href="assistant.html">✧ AI Study Assistant</a>
+      <a href="reminders.html">♧ Motivation & Reflection</a>
+      <a href="settings.html" class="active">⚙ Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button id="logoutButton">↪ Log Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <h1 class="page-title">Settings</h1>
+        <p class="page-subtitle">Manage your StudySpace experience.</p>
+      </div>
+      <strong>StudySpace ✧</strong>
+    </header>
+
+    <section class="card">
+      <h2>Account Preferences</h2>
+      <p>Manage your personal information and preferences.</p>
+
+      <div class="form-group" style="margin-top:20px;">
+        <label for="displayName">Display Name</label>
+        <input type="text" id="displayName" placeholder="Your name">
+      </div>
+
+      <button class="btn btn-primary" id="saveProfile">Save Changes</button>
+      <p id="profileMessage" style="margin-top:12px;"></p>
+    </section>
+
+    <section class="card" style="margin-top:25px;">
+      <h2>Notifications</h2>
+      <p>Choose whether you want motivational reminders.</p>
+
+      <label style="display:flex;align-items:center;gap:10px;margin-top:20px;">
+        <input type="checkbox" id="notifications">
+        Enable motivational reminders
+      </label>
+    </section>
+
+    <section class="card" style="margin-top:25px;">
+      <h2>Appearance</h2>
+      <p>StudySpace uses a calm teal and mint colour theme.</p>
+      <p style="margin-top:12px;">Theme: <strong>Teal & Mint</strong></p>
+    </section>
+
+    <section class="card" style="margin-top:25px;">
+      <h2>Data Management</h2>
+      <p>Clear your locally stored StudySpace data from this browser.</p>
+      <button class="btn btn-secondary" id="clearData" style="margin-top:15px;">
+        Clear Study Data
+      </button>
+      <p id="dataMessage" style="margin-top:12px;"></p>
+    </section>
+
+    <section class="card" style="margin-top:25px;">
+      <h2>About StudySpace</h2>
+      <p>A student productivity platform designed to make planning, learning and personal growth easier.</p>
+      <p style="margin-top:10px;">Version 1.0</p>
+    </section>
+
+  </main>
+</div>
+
+<script type="module" src="src/auth.js"></script>
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+
+  const displayName = document.getElementById("displayName");
+  const profileMessage = document.getElementById("profileMessage");
+  const notifications = document.getElementById("notifications");
+
+  displayName.value = localStorage.getItem("studyspace_display_name") || "";
+
+  document.getElementById("saveProfile").addEventListener("click", () => {
+    const name = displayName.value.trim();
+
+    if (!name) {
+      profileMessage.textContent = "Please enter a display name.";
+      return;
+    }
+
+    localStorage.setItem("studyspace_display_name", name);
+    profileMessage.textContent = "Your display name has been saved. 💚";
+  });
+
+  notifications.checked =
+    localStorage.getItem("studyspace_reminders") !== "false";
+
+  notifications.addEventListener("change", () => {
+    localStorage.setItem(
+      "studyspace_reminders",
+      notifications.checked ? "true" : "false"
+    );
+  });
+
+  document.getElementById("clearData").addEventListener("click", () => {
+    const confirmed = confirm(
+      "This will permanently clear your tasks, goals, study sessions and reflections from this browser. Continue?"
+    );
+
+    if (!confirmed) return;
+
+    [
+      "studyspace_tasks",
+      "studyspace_sessions",
+      "studyspace_goals",
+      "studyspace_reflection",
+      "studyspace_gratitude"
+    ].forEach(key => localStorage.removeItem(key));
+
+    document.getElementById("dataMessage").textContent =
+      "Your study data has been cleared.";
+  });
+</script>
+
+</body>
+</html>
