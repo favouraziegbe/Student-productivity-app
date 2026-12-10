@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | StudySpace</title>
+  <link rel="stylesheet" href="style.css">
+</head><body class="auth-page">  <main class="auth-card">
+    <h1>Create your account</h1>
+    <p>Let's make room for better study habits.</p><form id="registerForm">
+
+  <div class="form-group">
+    <label for="registerName">Full name</label>
+    <input type="text" id="registerName" placeholder="Enter your name" required>
+  </div>
+
+  <div class="form-group">
+    <label for="registerEmail">Email address</label>
+    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+  </div>
+
+  <div class="form-group">
+    <label for="registerPassword">Password</label>
+    <input type="password" id="registerPassword" placeholder="Create a password" minlength="6" required>
+  </div>
+
+  <button type="submit" class="btn btn-primary" style="width:100%;">
+    Create Account
+  </button>
+
+</form>
+
+<p style="margin-top:20px;">
+  Already have an account?
+  <a href="login.html" style="color:#168B8B;">Log in</a>
+</p>
+
+  </main>  <script type="module" src="src/auth.js"></script></body>
+</html>
