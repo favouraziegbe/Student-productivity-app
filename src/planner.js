@@ -83,3 +83,4 @@ studyForm.addEventListener("submit", event => {
   renderStudySessions();
   calculateProgress();
 });
+renderStudySessions();
