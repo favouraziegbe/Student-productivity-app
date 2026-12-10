@@ -77,3 +77,4 @@ goalForm.addEventListener("submit", event => {
   renderGoals();
   calculateProgress();
 });
+renderGoals();
