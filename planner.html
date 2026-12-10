@@ -49,11 +49,11 @@
       <h2>Plan a Study Session</h2>
       <p>Decide what you want to learn and when you want to do it.</p>
 
-      <form id="plannerForm" style="margin-top:22px;">
+      <form id="studyForm" style="margin-top:22px;">
 
         <div class="form-group">
-          <label for="subject">Subject or Topic</label>
-          <input type="text" id="subject" placeholder="e.g. Mathematics" required>
+          <label for="subjectInput">Subject or Topic</label>
+          <input type="text" id="subjectInput" placeholder="e.g. Mathematics" required>
         </div>
 
         <div class="form-group">
@@ -64,24 +64,6 @@
         <div class="form-group">
           <label for="studyTime">Start Time</label>
           <input type="time" id="studyTime" required>
-        </div>
-
-        <div class="form-group">
-          <label for="duration">Duration</label>
-          <select id="duration" required>
-            <option value="">Choose duration</option>
-            <option value="30 minutes">30 minutes</option>
-            <option value="1 hour">1 hour</option>
-            <option value="1.5 hours">1.5 hours</option>
-            <option value="2 hours">2 hours</option>
-            <option value="3 hours">3 hours</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="studyNotes">What do you want to cover?</label>
-          <textarea id="studyNotes" rows="3"
-            placeholder="Add a short study objective..."></textarea>
         </div>
 
         <button type="submit" class="btn btn-primary">
@@ -95,17 +77,14 @@
       <h2>My Study Schedule</h2>
       <p>Your planned learning sessions will appear here.</p>
 
-      <div id="studySchedule" class="item-list">
-        <div class="list-item">
-          <p>No study sessions added yet.</p>
-        </div>
-      </div>
+      <ul id="studyList" class="item-list"></ul>
     </section>
 
   </main>
 </div>
 
 <script type="module" src="src/auth.js"></script>
+<script type="module" src="src/planner.js"></script>
 
 <script>
   document.getElementById("menuToggle").addEventListener("click", () => {
