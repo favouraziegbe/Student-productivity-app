@@ -1,4 +1,4 @@
-import { saveData, getData } from "./storage.js";
+ import { saveData, getData } from "./storage.js";
 
 export const state = {
   tasks: getData("studyspace_tasks"),
@@ -29,18 +29,29 @@ export function calculateProgress() {
 
   const display = value => `${Math.round(value)}%`;
 
-  document.getElementById("taskContribution").textContent = display(taskRate * 100);
-  document.getElementById("studyContribution").textContent = display(studyRate * 100);
-  document.getElementById("goalContribution").textContent = display(goalRate * 100);
+  // Update elements only when they exist on the current page.
+  const updateText = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  };
 
-  document.getElementById("taskBar").style.width = display(taskRate * 100);
-  document.getElementById("studyBar").style.width = display(studyRate * 100);
-  document.getElementById("goalBar").style.width = display(goalRate * 100);
+  const updateStyle = (id, property, value) => {
+    const element = document.getElementById(id);
+    if (element) element.style[property] = value;
+  };
 
-  document.getElementById("waterFill").style.height = display(totalScore);
+  updateText("taskContribution", display(taskRate * 100));
+  updateText("studyContribution", display(studyRate * 100));
+  updateText("goalContribution", display(goalRate * 100));
 
-  document.getElementById("progressPercentage").textContent = display(totalScore);
-  document.getElementById("progressScore").textContent = display(totalScore);
+  updateStyle("taskBar", "width", display(taskRate * 100));
+  updateStyle("studyBar", "width", display(studyRate * 100));
+  updateStyle("goalBar", "width", display(goalRate * 100));
+
+  updateStyle("waterFill", "height", display(totalScore));
+
+  updateText("progressPercentage", display(totalScore));
+  updateText("progressScore", display(totalScore));
 
   const messages = [
     "Your journey starts here.",
@@ -58,5 +69,7 @@ export function calculateProgress() {
     : totalScore < 100 ? messages[4]
     : messages[5];
 
-  document.getElementById("progressMessage").textContent = message;
+  updateText("progressMessage", message);
+
+  return totalScore;
 }
