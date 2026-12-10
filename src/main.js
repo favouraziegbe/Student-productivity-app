@@ -1,25 +1,9 @@
-// ========================================
-// STUDYSPACE - COMPLETE APPLICATION
-// ========================================
-
-
-// STORAGE
-
-function saveData(key, data) {
-  localStorage.setItem(key, JSON.stringify(data));
-}
-
-function getData(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) || [];
-  } catch {
-    return [];
-  }
-}
-
+import { calculateProgress } from "./progress.js";
+import { renderTasks } from "./tasks.js";
+import { renderGoals } from "./goals.js";
+import { renderStudySessions } from "./planner.js";
 
 // DATE
-
 const currentDate = document.getElementById("currentDate");
 
 if (currentDate) {
@@ -31,9 +15,7 @@ if (currentDate) {
   });
 }
 
-
 // MOBILE NAVIGATION
-
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -47,52 +29,163 @@ navLinks.querySelectorAll("a").forEach(link => {
   });
 });
 
+// AI STUDY ASSISTANT
+const assistantForm = document.getElementById("assistantForm");
+const goalInput = document.getElementById("goalInput");
+const assistantResponse = document.getElementById("assistantResponse");
 
-// ========================================
-// DATA
-// ========================================
+assistantForm.addEventListener("submit", event => {
+  event.preventDefault();
 
-let tasks = getData("studyspace_tasks");
-let studySessions = getData("studyspace_sessions");
-let personalGoals = getData("studyspace_goals");
+  const goal = goalInput.value.trim();
+  if (!goal) return;
 
+  assistantResponse.textContent =
+    `Your learning goal: ${goal}
 
-// ========================================
-// PROGRESS BOTTLE
-// ========================================
+Here's a simple action plan:
 
+1. Break your goal into smaller tasks.
+2. Study for 25 focused minutes.
+3. Take a 5-minute break.
+4. Review what you have learned.
+5. Track your progress.
+
+Remember: Consistency matters more than perfection!`;
+
+  goalInput.value = "";
+});
+
+// MOTIVATIONAL QUOTES
+const quotes = [
+  "Small steps every day lead to big results.",
+  "You don't have to be perfect. You just have to begin.",
+  "Your future is created by what you do today.",
+  "Progress is progress, no matter how small.",
+  "One focused hour is better than five distracted hours.",
+  "Believe in your ability to learn and grow.",
+  "Great things take time. Keep showing up."
+];
+
+const quoteText = document.getElementById("quoteText");
+const newQuote = document.getElementById("newQuote");
+
+function displayRandomQuote() {
+  const index = Math.floor(Math.random() * quotes.length);
+  quoteText.textContent = quotes[index];
+}
+
+newQuote.addEventListener("click", displayRandomQuote);
+
+// FAITH AND REFLECTION
+const faithToggle = document.getElementById("faithToggle");
+const faithContent = document.getElementById("faithContent");
+
+faithToggle.addEventListener("click", () => {
+  faithContent.hidden = !faithContent.hidden;
+
+  localStorage.setItem(
+    "studyspace_faith_enabled",
+    String(!faithContent.hidden)
+  );
+});
+
+faithContent.hidden =
+  localStorage.getItem("studyspace_faith_enabled") !== "true";
+
+// PHONE TILT AND SHAKE
+const motionButton = document.getElementById("motionButton");
+const motionStatus = document.getElementById("motionStatus");
+const tiltControl = document.getElementById("tiltControl");
 const waterFill = document.getElementById("waterFill");
 const bottle = document.getElementById("bottle");
-const progressPercentage = document.getElementById("progressPercentage");
-const progressScore = document.getElementById("progressScore");
-const progressMessage = document.getElementById("progressMessage");
 
-function calculateProgress() {
+function moveWater(angle) {
+  const safeAngle = Math.max(-25, Math.min(25, angle));
 
-  const taskRate = tasks.length
-    ? tasks.filter(task => task.completed).length / tasks.length
-    : 0;
+  waterFill.style.transform =
+    `translateX(-50%) rotate(${safeAngle}deg) scale(1.25)`;
+}
 
-  const studyRate = studySessions.length
-    ? studySessions.filter(session => session.completed).length / studySessions.length
-    : 0;
+tiltControl.addEventListener("input", () => {
+  moveWater(Number(tiltControl.value));
+});
 
-  const goalRate = personalGoals.length
-    ? personalGoals.filter(goal => goal.completed).length / personalGoals.length
-    : 0;
+let lastShake = 0;
 
-  const taskScore = taskRate * 40;
-  const studyScore = studyRate * 40;
-  const goalScore = goalRate * 20;
+function handleOrientation(event) {
+  if (event.gamma === null) return;
 
-  const totalScore = Math.round(taskScore + studyScore + goalScore);
+  const angle = Math.max(-25, Math.min(25, -event.gamma * 0.7));
 
-  const display = value => `${Math.round(value)}%`;
+  tiltControl.value = angle;
+  moveWater(angle);
+}
 
-  document.getElementById("taskContribution").textContent = display(taskRate * 100);
-  document.getElementById("studyContribution").textContent = display(studyRate * 100);
-  document.getElementById("goalContribution").textContent = display(goalRate * 100);
+function handleMotion(event) {
+  const acceleration = event.acceleration;
+  if (!acceleration) return;
 
-  document.getElementById("taskBar").style.width = `${taskRate * 100}%`;
-  document.getElementById("studyBar").style.width = `${studyRate * 100}%`;
-  document.getElementById("goalBar").style.width =
+  const x = acceleration.x || 0;
+  const y = acceleration.y || 0;
+  const z = acceleration.z || 0;
+
+  const force = Math.sqrt(x * x + y * y + z * z);
+  const now = Date.now();
+
+  if (force > 12 && now - lastShake > 900) {
+    lastShake = now;
+
+    bottle.classList.remove("slushing");
+    void bottle.offsetWidth;
+    bottle.classList.add("slushing");
+
+    setTimeout(() => {
+      bottle.classList.remove("slushing");
+    }, 1200);
+  }
+}
+
+async function enablePhoneMotion() {
+  if (!("DeviceOrientationEvent" in window)) {
+    motionStatus.textContent =
+      "Your browser does not support phone orientation. Use the slider instead.";
+    return;
+  }
+
+  try {
+    if (typeof DeviceOrientationEvent.requestPermission === "function") {
+      const permission = await DeviceOrientationEvent.requestPermission();
+
+      if (permission !== "granted") {
+        motionStatus.textContent =
+          "Motion permission was not granted. You can still use the slider.";
+        return;
+      }
+    }
+
+    window.addEventListener("deviceorientation", handleOrientation);
+    window.addEventListener("devicemotion", handleMotion);
+
+    motionStatus.textContent =
+      "Motion enabled! Tilt your phone and shake it gently. 🌊";
+
+    motionButton.textContent = "Motion enabled";
+    motionButton.disabled = true;
+
+  } catch {
+    motionStatus.textContent =
+      "Motion could not be enabled. Try the slider instead.";
+  }
+}
+
+motionButton.addEventListener("click", enablePhoneMotion);
+
+// INITIALISE APPLICATION
+renderTasks();
+renderGoals();
+renderStudySessions();
+calculateProgress();
+displayRandomQuote();
+
+console.log("StudySpace successfully loaded!");
